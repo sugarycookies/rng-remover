@@ -16,9 +16,6 @@ import vibenexor.rngremover.client.CreateWorldScreenRNGHaver;
 
 import java.security.NoSuchAlgorithmException;
 
-// currently modeling off of WorldOptionsScreen & CreateWorldScreen, right now it doesn't connect to anything because
-// idrk how to actually do that lol. also button states for Gaussian and UUIDs need to be updated in relation to others
-
 public class RNGOptionsScreen extends Screen {
     private static final Component TITLE = Component.translatable("options.RNGOptions.title");
     private static final Component GAUSSIAN = Component.translatable("options.RNGOptions.gaussian");

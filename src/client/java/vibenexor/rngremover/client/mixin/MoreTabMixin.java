@@ -19,10 +19,6 @@ import vibenexor.rngremover.client.gui.screens.RNGOptionsScreen;
 
 @Mixin(targets = "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen$MoreTab")
 public abstract class MoreTabMixin extends GridLayoutTab {
-    public MoreTabMixin(Component title) {
-        super(title);
-    }
-
     @Final
     @Shadow
     CreateWorldScreen this$0;

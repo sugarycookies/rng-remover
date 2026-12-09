@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "rng-remover",
-	"version": "0.0.8",
+	"version": "1.0.1",
 	"name": "RNG Remover",
 	"description": "Remove the RNG from your Minecraft world in multiple ways, and make it return a different number.",
 	"authors": [
@@ -33,7 +33,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
 	}
