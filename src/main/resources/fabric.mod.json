@@ -13,7 +13,7 @@
 		"discord": "@jason13",
 		"sources": "https://github.com/sugarycookies/rng-remover"
 	},
-	"license": "CC0-1.0",
+	"license": "CC0-4.0",
 	"icon": "assets/rng-remover/RNG Remover cover.png",
 	"environment": "*",
 	"entrypoints": {
