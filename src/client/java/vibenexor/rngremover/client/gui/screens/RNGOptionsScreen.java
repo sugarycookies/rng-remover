@@ -38,18 +38,22 @@ public class RNGOptionsScreen extends Screen {
     private static final Tooltip STRUCTURE_FIX_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.structureFix.tooltip"));
     private static final Component FORCE_NOISE_REPETITION = Component.translatable("options.RNGOptions.noiseRepetition");
     private static final Tooltip FORCE_NOISE_REPETITION_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.noiseRepetition.tooltip"));
+    private static final Component FORCE_NOISE_CHOICE = Component.translatable("options.RNGOptions.noiseChoice");
+    private static final Tooltip FORCE_NOISE_CHOICE_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.noiseChoice.tooltip"));
 
     private static final Component XOROSHIRO_SEED = Component.translatable("options.RNGOptions.xoroshiroSeed");
     private static final Component LEGACY_SEED = Component.translatable("options.RNGOptions.legacySeed");
     private static final Component SINGLE_THREADED_SEED = Component.translatable("options.RNGOptions.singleThreadedSeed");
     private static final Component THREAD_SAFE_LEGACY_SEED = Component.translatable("options.RNGOptions.threadSafeLegacySeed");
     private static final Component GAUSSIAN_VALUE = Component.translatable("options.RNGOptions.gaussianValue");
+    private static final Component NOISE_CHOICE = Component.translatable("options.RNGOptions.noiseChoicePick");
 
     private static final Tooltip XOROSHIRO_SEED_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.xoroshiroSeed.tooltip"));
     private static final Tooltip LEGACY_SEED_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.legacySeed.tooltip"));
     private static final Tooltip SINGLE_THREADED_SEED_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.singleThreadedSeed.tooltip"));
     private static final Tooltip THREAD_SAFE_LEGACY_SEED_TOOLIP = Tooltip.create(Component.translatable("options.RNGOptions.threadSafeLegacySeed.tooltip"));
     private static final Tooltip GAUSSIAN_VALUE_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.gaussianValue.tooltip"));
+    private static final Tooltip NOISE_CHOICE_TOOLTIP = Tooltip.create(Component.translatable("options.RNGOptions.noiseChoicePick.tooltip"));
 
     private final Screen lastScreen;
 
@@ -89,6 +93,8 @@ public class RNGOptionsScreen extends Screen {
         gridHelper.addChild(this.createFarlandsButton());
         gridHelper.addChild(this.createStructureButton());
         gridHelper.addChild(this.createNoiseRepetitionButton());
+        gridHelper.addChild(this.createNoiseChoiceButton());
+        gridHelper.addChild(this.createNoiseChoiceField());
         this.layout.addToFooter(Button.builder(CommonComponents.GUI_DONE, (var1) -> this.onClose()).width(200).build());
         this.layout.visitWidgets((x$0) -> this.addRenderableWidget(x$0));
         this.state.onChanged();
@@ -329,6 +335,39 @@ public class RNGOptionsScreen extends Screen {
             noiseRepetitionButton.setValue(((WorldDataRNGDataAccessor)data).getForceNoiseRepeat());
         });
         return noiseRepetitionButton;
+    }
+
+    private CycleButton<Boolean> createNoiseChoiceButton() {
+        CycleButton<Boolean> noiseChoiceButton = CycleButton.onOffBuilder(uiRNGData.forceNoiseChoice()).withTooltip(value -> FORCE_NOISE_CHOICE_TOOLTIP).create(FORCE_NOISE_CHOICE, (var1, value) -> {
+            uiRNGData.setForceNoiseChoice(value);
+            this.state.onChanged();
+        });
+        noiseChoiceButton.active = true;
+        noiseChoiceButton.setTooltip(FORCE_NOISE_CHOICE_TOOLTIP);
+        this.state.addListener((data) -> {
+            this.onRNGChange();
+            noiseChoiceButton.setValue(((WorldDataRNGDataAccessor)data).getForceNoiseChoice());
+        });
+        return noiseChoiceButton;
+    }
+
+    private EditBox createNoiseChoiceField() {
+        EditBox noiChoice = new EditBox(this.font, 150, 20, NOISE_CHOICE) {
+            protected MutableComponent createNarrationMessage() {
+                return super.createNarrationMessage().append(CommonComponents.NARRATION_SEPARATOR).append(NOISE_CHOICE);
+            }
+        };
+
+        noiChoice.setHint(NOISE_CHOICE);
+        noiChoice.setTooltip(NOISE_CHOICE_TOOLTIP);
+        noiChoice.setValue(String.valueOf(uiRNGData.noiseChoice()));
+        noiChoice.setResponder((value) -> uiRNGData.setNoiseChoice(value));
+        this.state.addListener((data) -> {
+            this.onRNGChange();
+            noiChoice.setValue(((WorldDataRNGDataAccessor)data).getNoiseChoiceS());
+        });
+
+        return noiChoice;
     }
 
     protected void repositionElements() {

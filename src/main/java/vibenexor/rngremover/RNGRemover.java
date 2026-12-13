@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -19,66 +20,73 @@ public class RNGRemover implements ModInitializer {
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			dispatcher.register(Commands.literal("getrngstate").executes(context -> {
-				String xor;
+				Component xor;
 				String xors = Long.toString(RNGData.xoroshiroSeed);
-				String leg;
+				Component leg;
 				String legs = Long.toString(RNGData.legacySeed);
-				String sin;
+				Component sin;
 				String sins = Long.toString(RNGData.singleThreadedSeed);
-				String thr;
+				Component thr;
 				String thrs = Long.toString(RNGData.threadSafeLegacySeed);
-				String gau;
+				Component gau;
 				String gaus = Double.toString(RNGData.gaussianValue);
-				String uuid;
-				String farl;
-				String fstr;
-				String fnoi;
+				Component uuid;
+				Component farl;
+				Component fstr;
+				Component fnoi;
+				Component fnch;
+				String ncho = Byte.toString(RNGData.noiseChoice);
 				if (RNGData.disableXoroshiro) {
-					xor = "Disabled";
+					xor = Component.translatable("generic.disabled");
 				} else {
-                    xor = "Enabled";
+                    xor = Component.translatable("generic.enabled");
                 }
                 if (RNGData.disableLegacy) {
-					leg = "Disabled";
+					leg = Component.translatable("generic.disabled");
 				} else {
-                    leg = "Enabled";
+                    leg = Component.translatable("generic.enabled");
                 }
                 if (RNGData.disableSingleThreaded) {
-					sin = "Disabled";
+					sin = Component.translatable("generic.disabled");
 				} else {
-                    sin = "Enabled";
+                    sin = Component.translatable("generic.enabled");
                 }
                 if (RNGData.disableThreadSafeLegacy) {
-					thr = "Disabled";
+					thr = Component.translatable("generic.disabled");
 				} else {
-                    thr = "Enabled";
+                    thr = Component.translatable("generic.enabled");
                 }
                 if (RNGData.disableGaussian) {
-					gau = "Disabled";
+					gau = Component.translatable("generic.disabled");
 				} else {
-                    gau = "Enabled";
+                    gau = Component.translatable("generic.enabled");
                 }
                 if (RNGData.forceUUIDsRandom) {
-					uuid = "On";
+					uuid = Component.translatable("generic.on");
 				} else {
-                    uuid = "Off";
+                    uuid = Component.translatable("generic.off");
                 }
 				if (RNGData.unfixFarlands) {
-					farl = "Unfixed";
+					farl = Component.translatable("generic.on");
 				} else {
-					farl = "Normal";
+					farl = Component.translatable("generic.off");
 				}
 				if (RNGData.forceStructureSpawn) {
-					fstr = "On";
+					fstr = Component.translatable("generic.on");
 				} else {
-					fstr = "Off";
+					fstr = Component.translatable("generic.off");
 				}
 				if (RNGData.forceNoiseRepeat) {
-					fnoi = "On";
+					fnoi = Component.translatable("generic.on");
 				} else {
-					fnoi = "Off";
+					fnoi = Component.translatable("generic.off");
 				}
-                context.getSource().sendSuccess(() -> Component.translatable("commands.getrngstate", xor, xors, leg, legs, sin, sins, thr, thrs, gau, gaus, uuid, farl, fstr, fnoi), false);
+				if (RNGData.forceNoiseChoice) {
+					fnch = Component.translatable("generic.on");
+				} else {
+					fnch = Component.translatable("generic.off");
+				}
+                context.getSource().sendSuccess(() -> Component.translatable("commands.getrngstate", xor, xors, leg, legs, sin, sins, thr, thrs, gau, gaus, uuid, farl, fstr, fnoi, fnch, ncho), false);
 				return 1;
 			}));
 		});

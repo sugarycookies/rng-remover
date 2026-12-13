@@ -24,7 +24,9 @@ public class RNGData {
           Codec.BOOL.fieldOf("forceUUIDsRandom").forGetter(RNGData::forceUUIDsRandom),
           Codec.BOOL.fieldOf("unfixFarlands").forGetter(RNGData::unfixFarlands),
           Codec.BOOL.fieldOf("forceStructuresSpawn").forGetter(RNGData::forceStructuresSpawn),
-          Codec.BOOL.fieldOf("forceNoiseRepeat").forGetter(RNGData::forceNoiseRepeat)
+          Codec.BOOL.fieldOf("forceNoiseRepeat").forGetter(RNGData::forceNoiseRepeat),
+          Codec.BOOL.fieldOf("forceNoiseChoice").forGetter(RNGData::forceNoiseChoice),
+          Codec.BYTE.fieldOf("noiseChoice").forGetter(RNGData::noiseChoice)
           ).apply(i, RNGData::new)
   );
 
@@ -40,13 +42,15 @@ public class RNGData {
   public static long singleThreadedSeed = Long.MAX_VALUE;
   public static long threadSafeLegacySeed = Long.MAX_VALUE;
   public static double gaussianValue = 0.0d;
+  public static byte noiseChoice = 0;
 
   public static boolean forceUUIDsRandom = false; //if legacy is enabled this shouldn't matter
   public static boolean unfixFarlands = false;
   public static boolean forceStructureSpawn = false;
   public static boolean forceNoiseRepeat = false;
+  public static boolean forceNoiseChoice = false;
 
-  public RNGData(boolean dX, boolean dL, boolean dST, boolean dTSL, boolean dG, long xS, long lS, long sTS, long tSLS, double gV, boolean fUR, boolean uFA, boolean fSS, boolean fNR) {
+  public RNGData(boolean dX, boolean dL, boolean dST, boolean dTSL, boolean dG, long xS, long lS, long sTS, long tSLS, double gV, boolean fUR, boolean uFA, boolean fSS, boolean fNR, boolean fNC, byte nCh) {
     disableXoroshiro = dX;
     disableLegacy = dL;
     disableSingleThreaded = dST;
@@ -63,6 +67,9 @@ public class RNGData {
     unfixFarlands = uFA;
     forceStructureSpawn = fSS;
     forceNoiseRepeat = fNR;
+
+    forceNoiseChoice = fNC;
+    noiseChoice = nCh;
   }
 
   public RNGData() {
@@ -70,16 +77,16 @@ public class RNGData {
   }
 
   public static void resetData() {
-    new RNGData(false, false, false, false, false, Long.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE, 0.0d, false, false, false, false);
+    new RNGData(false, false, false, false, false, Long.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE, 0.0d, false, false, false, false, false, (byte) 0);
   }
 
-  public static RNGData of(boolean dX, boolean dL, boolean dST, boolean dTSL, boolean dG, long xS, long lS, long sTS, long tSLS, double gV, boolean fUR, boolean uFA, boolean fSS, boolean fNR) {
-    RNGData rng = new RNGData(dX, dL, dST, dTSL, dG, xS, lS, sTS, tSLS, gV, fUR, uFA, fSS, fNR);
+  public static RNGData of(boolean dX, boolean dL, boolean dST, boolean dTSL, boolean dG, long xS, long lS, long sTS, long tSLS, double gV, boolean fUR, boolean uFA, boolean fSS, boolean fNR, boolean fNC, byte nCh) {
+    RNGData rng = new RNGData(dX, dL, dST, dTSL, dG, xS, lS, sTS, tSLS, gV, fUR, uFA, fSS, fNR, fNC, nCh);
     return rng;
   }
 
   public static RNGData of(RNGData data) {
-    RNGData rng = RNGData.of(data.disableXoroshiro(), data.disableLegacy(), data.disableSingleThreaded(), data.disableThreadSafeLegacy(), data.disableGaussian(), data.xoroshiroSeed(), data.legacySeed(), data.singleThreadedSeed(), data.threadSafeLegacySeed(), data.gaussianValue(), data.forceUUIDsRandom(), data.unfixFarlands(), data.forceStructuresSpawn(), data.forceNoiseRepeat());
+    RNGData rng = RNGData.of(data.disableXoroshiro(), data.disableLegacy(), data.disableSingleThreaded(), data.disableThreadSafeLegacy(), data.disableGaussian(), data.xoroshiroSeed(), data.legacySeed(), data.singleThreadedSeed(), data.threadSafeLegacySeed(), data.gaussianValue(), data.forceUUIDsRandom(), data.unfixFarlands(), data.forceStructuresSpawn(), data.forceNoiseRepeat(), data.forceNoiseChoice(), data.noiseChoice());
     return rng;
   }
 
@@ -136,6 +143,10 @@ public class RNGData {
     }
   }
 
+  public void setNoiseChoice(String n) {
+    noiseChoice = RNGData.toByteString(n);
+  }
+
   public static long toLongSeed(String seedString) {
     seedString = seedString.trim();
     if (StringUtils.isEmpty(seedString)) {
@@ -145,6 +156,19 @@ public class RNGData {
         return Long.parseLong(seedString);
       } catch (NumberFormatException exception) {
         return (long)seedString.hashCode();
+      }
+    }
+  }
+
+  public static byte toByteString(String choiceString) {
+    choiceString = choiceString.trim();
+    if (StringUtils.isEmpty(choiceString)) {
+      return (byte) 0;
+    } else {
+      try {
+        return Byte.parseByte(choiceString);
+      } catch (NumberFormatException exception) {
+        return (byte) choiceString.hashCode();
       }
     }
   }
@@ -163,6 +187,14 @@ public class RNGData {
 
   public void setForceNoiseRepeat(boolean f) {
     forceNoiseRepeat = f;
+  }
+
+  public void setForceNoiseChoice(boolean f) {
+    forceNoiseChoice = f;
+  }
+
+  public void setNoiseChoice(byte n) {
+    noiseChoice = n;
   }
 
   //just to make the codec work
@@ -220,5 +252,13 @@ public class RNGData {
 
   public boolean forceNoiseRepeat() {
     return forceNoiseRepeat;
+  }
+
+  public boolean forceNoiseChoice() {
+    return forceNoiseChoice;
+  }
+
+  public byte noiseChoice() {
+    return noiseChoice;
   }
 }

@@ -44,6 +44,10 @@ public interface WorldDataRNGDataAccessor {
 
     boolean getForceNoiseRepeat();
 
+    boolean getForceNoiseChoice();
+
+    byte getNoiseChoice();
+
     String getXoroshiroSeedS();
 
     String getLegacySeedS();
@@ -53,6 +57,8 @@ public interface WorldDataRNGDataAccessor {
     String getThreadSafeLegacySeedS();
 
     String getGaussianValueS();
+
+    String getNoiseChoiceS();
 
     void setXoroshiroState(boolean x);
 
@@ -81,6 +87,12 @@ public interface WorldDataRNGDataAccessor {
     void setForceStructureSpawn(boolean x);
 
     void setForceNoiseRepeat(boolean x);
+
+    void setForceNoiseChoice(boolean x);
+
+    void setNoiseChoice(byte x);
+
+    void setNoiseChoice(String x);
 
     void PrimaryLevelDataAgain(final @Nullable UUID singlePlayerUUID, final boolean wasModded, final LevelData.RespawnData respawnData, final long gameTime, final int version, final boolean initialized, final Set<String> knownServerBrands, final Set<String> removedFeatureFlags, final LevelSettings settings, final PrimaryLevelData.SpecialWorldProperty specialWorldProperty, final Lifecycle worldGenSettingsLifecycle);
 

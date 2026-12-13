@@ -33,14 +33,16 @@ public abstract class XoroshiroRandomSourceMixin {
         throw new IllegalArgumentException("Bound must be positive");
       } else {
         long randomBits = RNGData.xoroshiroSeed;
-        long multipliedRandomBits = randomBits * (long)bound;
-        long fractionalPart = multipliedRandomBits & 4294967295L;
-        long integerPart = fractionalPart;
-        if (fractionalPart > bound) {
-          integerPart = fractionalPart % bound;
+        if (RNGData.forceNoiseRepeat) {
+          if (randomBits >= bound) {
+            randomBits = bound - 1;
+          }
+        } else {
+          if (randomBits >= bound) {
+            randomBits = randomBits % bound;
+          }
         }
-
-        cir.setReturnValue((int)integerPart);
+        cir.setReturnValue((int)randomBits);
       }
     }
   }

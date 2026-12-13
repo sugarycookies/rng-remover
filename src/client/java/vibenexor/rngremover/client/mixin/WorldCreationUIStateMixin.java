@@ -110,6 +110,16 @@ public abstract class WorldCreationUIStateMixin implements WorldDataRNGDataAcces
     }
 
     @Override
+    public boolean getForceNoiseChoice() {
+        return this.rngState.forceNoiseChoice();
+    }
+
+    @Override
+    public byte getNoiseChoice() {
+        return this.rngState.noiseChoice();
+    }
+
+    @Override
     public String getXoroshiroSeedS() {
         long x = this.rngState.xoroshiroSeed();
         return Long.toString(x);
@@ -137,6 +147,12 @@ public abstract class WorldCreationUIStateMixin implements WorldDataRNGDataAcces
     public String getGaussianValueS() {
         double x = this.rngState.gaussianValue();
         return Double.toString(x);
+    }
+
+    @Override
+    public String getNoiseChoiceS() {
+        byte x = this.RNGState().noiseChoice();
+        return Byte.toString(x);
     }
 
     @Override
@@ -202,5 +218,20 @@ public abstract class WorldCreationUIStateMixin implements WorldDataRNGDataAcces
     @Override
     public void setForceStructureSpawn(boolean x) {
         this.rngState.setForceStructureSpawn(x);
+    }
+
+    @Override
+    public void setForceNoiseChoice(boolean x) {
+        this.rngState.setForceNoiseChoice(x);
+    }
+
+    @Override
+    public void setNoiseChoice(byte x) {
+        this.rngState.setNoiseChoice(x);
+    }
+
+    @Override
+    public void setNoiseChoice(String x) {
+        this.rngState.setNoiseChoice(x);
     }
 }
